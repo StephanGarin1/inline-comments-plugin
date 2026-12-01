@@ -1,0 +1,14 @@
+{
+  "name": "inline-comments",
+  "owner": { "name": "Stephan Garin" },
+  "metadata": {
+    "description": "inline-comments, a Claude Code mod: comment a precise passage of Claude's reply."
+  },
+  "plugins": [
+    {
+      "name": "inline-comments",
+      "source": "./",
+      "description": "Comment a selected passage of Claude's reply; the comment rides along with your next prompt."
+    }
+  ]
+}

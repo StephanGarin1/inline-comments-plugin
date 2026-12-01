@@ -1,0 +1,24 @@
+{
+  "name": "inline-comments",
+  "version": "1.0.0",
+  "description": "Comment a selected passage of Claude's reply: the passage turns bold italic, the comment waits above the prompt and rides along with your next prompt, or is sent at once.",
+  "author": { "name": "Stephan Garin" },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "placement": {
+      "type": "string",
+      "title": "Where comments show",
+      "description": "band: in boxes above the prompt; inline: under the commented paragraph; both: the two. The commented passage is bold italic in every case.",
+      "default": "band",
+      "options": ["band", "inline", "both"]
+    },
+    "highlight": {
+      "type": "string",
+      "title": "How the commented passage is marked",
+      "description": "code: bold italic in code style, which gives it a background; bold-italic: bold italic only, keeping its links and code.",
+      "default": "code",
+      "options": ["code", "bold-italic"]
+    }
+  }
+}
