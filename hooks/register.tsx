@@ -656,7 +656,7 @@ export const register: Register = (on, options) => {
       return next(e)
     }
 
-    const { Button, Text } = $.ui.resolve(e)
+    const { Button } = $.ui.resolve(e)
     const start = async () => {
       await update($, target, () => ({
         rowId: selected.requestId ?? e.props.row?.requestId ?? '',
@@ -670,7 +670,7 @@ export const register: Register = (on, options) => {
 
     return (
       <Button key="comment" onPress={start}>
-        Comment <Text dimColor>Type it in the box above the prompt</Text>
+        Comment
       </Button>
     )
   })
