@@ -1,6 +1,6 @@
 {
   "name": "inline-comments",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Comment a selected passage of Claude's reply: the passage turns bold italic, the comment waits above the prompt and rides along with your next prompt, or is sent at once.",
   "author": { "name": "Stephan Garin" },
   "license": "MIT",
@@ -19,6 +19,13 @@
       "description": "code: bold italic in code style, which gives it a background; bold-italic: bold italic only, keeping its links and code.",
       "default": "code",
       "options": ["code", "bold-italic"]
+    },
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "en: English; fr: French. The language of the mod's buttons and of what it sends to Claude.",
+      "default": "en",
+      "options": ["en", "fr"]
     }
   }
 }

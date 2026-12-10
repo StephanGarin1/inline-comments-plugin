@@ -24,6 +24,15 @@ In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add 
 
 To check it loaded: in the desktop app, select a few words of a reply and right-click: **Comment** is in the menu.
 
+To update it to a new version, in a terminal:
+
+```
+claude plugin marketplace update inline-comments
+claude plugin update inline-comments@inline-comments
+```
+
+Then quit the desktop app and open it again (or start a new terminal session).
+
 To remove the mod: `/plugin uninstall inline-comments`.
 
 Install it once only: two copies draw two boxes and mark each passage twice.
@@ -31,11 +40,13 @@ Install it once only: two copies draw two boxes and mark each passage twice.
 ## Use
 
 1. In the desktop app, select a passage of a reply, right-click it and pick **Comment**.
-2. A box opens above the prompt with the passage and an empty field. Click the field, type your comment, press Enter.
+2. A box opens above the prompt with the passage and a field of three lines. Click the field, type your comment, press Enter (Shift+Enter starts a new line).
 3. The comment joins the list above the prompt, and the passage is marked in the reply.
 4. Then either:
    - type your next prompt as usual: every pending comment is attached to it;
-   - press **Send** on one comment, or **Send all**, to send them now as a prompt of their own;
+   - press **Send** on one comment, or **Send all** under the list, to send them now as a prompt of their own;
+   - press **Edit** to change a comment's text, then Enter or **Save**;
+   - press **Add a comment** to write another comment on the same passage;
    - press **Delete** to drop a comment, or **Cancel** to drop the one you are writing.
 
 From the keyboard, or outside the desktop app: select a passage and type `/c your comment`.
@@ -47,20 +58,15 @@ From the keyboard, or outside the desktop app: select a passage and type `/c you
 
 ## Settings
 
-Two settings, read from `~/.claude/settings.json`:
+Click the gear **⚙** at the top right of the comment box, or type `/comment-settings`. The settings pane opens; click the gear again to close it. A choice applies at once and is kept for your next sessions.
 
-```json
-"pluginConfigs": {
-  "inline-comments": {
-    "options": { "placement": "band", "highlight": "code" }
-  }
-}
-```
-
-| Setting | Values | Default |
+| Setting | Choices | Default |
 | --- | --- | --- |
-| `placement` | `band`: comments in boxes above the prompt. `inline`: under the commented paragraph. `both`: the two. | `band` |
-| `highlight` | `code`: the passage in bold italic code style, which gives it a background. `bold-italic`: bold italic only, keeping its links and code. | `code` |
+| Commented passage | **Code style**: bold italic on a shaded background. **Bold italic**: bold italic only, keeping links and code. Each one is previewed on a sample sentence. | Code style |
+| Comments | **Above the prompt**, **In the reply** (under the commented paragraph), or **Both**. | Above the prompt |
+| Language | **English** or **Français**: the mod's buttons and texts, and what it sends to Claude. | English |
+
+The same three settings also exist as plugin options (`highlight`, `placement`, `language`, for example in `/config` in a terminal). They apply until a choice is made in the settings pane, which then wins.
 
 ## How it works
 
